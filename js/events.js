@@ -1,6 +1,6 @@
-const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT2hlcKXwBpTq8s_I0tUPdOeF-BFSnXEWEvb1H05A83_8_voW3zQFjY3XozE5H35WeszxCe658UBD9T/pub?gid=1253251118&single=true&output=csv";
+export const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT2hlcKXwBpTq8s_I0tUPdOeF-BFSnXEWEvb1H05A83_8_voW3zQFjY3XozE5H35WeszxCe658UBD9T/pub?gid=1253251118&single=true&output=csv";
 
-const KNOWN_TAGS = [
+export const KNOWN_TAGS = [
     "concert",
     "lecture",
     "premiere",
@@ -12,7 +12,7 @@ const KNOWN_TAGS = [
     "flagship",
 ];
 
-const MONTH_INDEX = {
+export const MONTH_INDEX = {
     jan: 0, january: 0,
     feb: 1, february: 1,
     mar: 2, march: 2,
@@ -27,13 +27,13 @@ const MONTH_INDEX = {
     dec: 11, december: 11,
 };
 
-function getTagClass(tagText = "") {
+export function getTagClass(tagText = "") {
     const tag = tagText.toLowerCase().trim();
     const match = KNOWN_TAGS.find(t => tag.includes(t));
     return `${match || "concert"}-tag`;
 }
 
-function escapeHtml(value = "") {
+export function escapeHtml(value = "") {
     return String(value)
         .replace(/&/g, "&")
         .replace(/</g, "<")
@@ -42,7 +42,7 @@ function escapeHtml(value = "") {
         .replace(/'/g, "'")
 }
 
-function parseCSV(csvText) {
+export function parseCSV(csvText) {
     const rows = [];
     let row = [];
     let field = "";
@@ -244,4 +244,8 @@ async function loadCalendar() {
 }
 
 // Run the script automatically when the page finishes loading
-document.addEventListener("DOMContentLoaded", loadCalendar);
+document.addEventListener("DOMContentLoaded", () => {
+    if (document.getElementById("dynamic-calendar-target")) {
+        loadCalendar();
+    }
+});
